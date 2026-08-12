@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+
+:root {
+ color-scheme: dark;
+ background-color: #000000;
+ color: #D4AF37;
+ --page-bg: #000000;
+ --page-text: #D4AF37;
+ --secondary-gold: #F0C96B;
+ --spotlight-x: 50vw;
+ --spotlight-y: 35vh;
+}
+
+
+html,
+body {
+ margin: 0;
+ min-height: 100%;
+ background-color: var(--page-bg);
+ color: var(--page-text);
+}
+
+
+body {
+ min-height: 100vh;
+}
+
+
+.grid-spotlight {
+ background: radial-gradient(36rem circle at var(--spotlight-x) var(--spotlight-y), rgba(212, 175, 55, 0.12), transparent 42%);
+ transition: opacity 250ms ease;
+}
+
+
+.bg-\[\#006D66\] {
+ background-color: #000000 !important;
+}
+
+
+.bg-\[\#f5deb3\] {
+ background-color: #000000 !important;
+}
+
+
+.text-\[\#D4AF37\] {
+ color: #D4AF37 !important;
+}
+
+
+.text-\[\#D4AF37\] {
+ color: #D4AF37 !important;
+}
+
+
+.text-\[\#F0C96B\] {
+ color: #F0C96B !important;
+}
+
+
+.text-\[\#F0C96B\] {
+ color: #F0C96B !important;
+}
+
+
+.text-\[\#F0C96B\] {
+ color: #F0C96B !important;
+}
+
+
+.text-\[\#F0C96B\] {
+ color: #F0C96B !important;
+}
+
+
+.text-\[\#F0C96B\] {
+ color: #F0C96B !important;
+}
+
+
+.text-\[\#F0C96B\] {
+ color: #F0C96B !important;
+}
+
+
+.text-\[\#F0C96B\] {
+ color: #F0C96B !important;
+}
+
+
+.text-\[\#D4AF37\] {
+ color: #D4AF37 !important;
+}
+
+
+.hover\:text-\[\#D4AF37\]:hover,
+.group-hover\:text-\[\#D4AF37\]:hover {
+ color: #D4AF37 !important;
+}
+
+
+.group-hover\:text-\[\#F0C96B\]:hover {
+ color: #F0C96B !important;
+}
+
+
+:focus-visible {
+ outline: 2px solid #D4AF37;
+ outline-offset: 4px;
+}
+
+
+.premium-cursor-dot,
+.premium-cursor-ring {
+ display: none;
+}
+
+
+@media (pointer: fine) {
+ .custom-cursor-enabled,
+ .custom-cursor-enabled a,
+ .custom-cursor-enabled button {
+   cursor: none;
+ }
+
+
+ .custom-cursor-enabled .premium-cursor-dot,
+ .custom-cursor-enabled .premium-cursor-ring {
+   display: block;
+ }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+ *,
+ *::before,
+ *::after {
+   scroll-behavior: auto !important;
+ }
+
+
+ .premium-cursor-dot,
+ .premium-cursor-ring {
+   display: none !important;
+ }
+}
