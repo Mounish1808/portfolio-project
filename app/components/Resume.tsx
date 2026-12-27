@@ -1,137 +1,388 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
-import { BookOpen, GraduationCap, School } from "lucide-react";
+import { useState } from "react";
+import { motion, useReducedMotion, AnimatePresence } from "framer-motion";
+import { BookOpen, Download, GraduationCap, School, Sparkles, CheckCircle2, Globe, Phone, Mail, FileText, X, Award } from "lucide-react";
 
 const education = [
   {
-    years: "2024 — 2028",
-    title: "B.Tech in Computer Science Engineering",
-    institution: "Dr. N.G.P. Institute of Technology",
-    detail: "Undergraduate program focused on building a strong foundation in software engineering, data structures, and scalable systems.",
-    status: "CURRENTLY PURSUING",
+    years: "CURRENT",
+    title: "BE - Computer Science And Engineering",
+    institution: "Dr.N.G.P. Institute Of Technology, Coimbatore",
+    grade: "CGPA: 7.63 / 10",
+    detail: "Undergraduate degree program in Computer Science and Engineering focusing on algorithms, database management, software development, AI models, and blockchain technology.",
+    status: "UNDERGRADUATE",
     Icon: GraduationCap,
-    accent: "cyan",
+    location: "Coimbatore"
   },
   {
-    years: "2022 — 2024",
-    title: "Higher Secondary Education",
-    institution: "Sri Chaitanya Junior Kalasala",
-    detail: "Completed Class XI and XII, strengthening the analytical base that now supports my engineering studies.",
-    status: "CLASS XI & XII",
+    years: "CLASS XII",
+    title: "Intermediate (Class XII), MPC",
+    institution: "Sri Chaitanya Junior Kalasala, Hyderabad",
+    grade: "Percentage: 83%",
+    detail: "Senior secondary education specializing in Mathematics, Physics, and Chemistry (MPC).",
+    status: "PASSED — 83%",
     Icon: BookOpen,
-    accent: "cyan",
+    location: "Hyderabad"
   },
   {
-    years: "2021 — 2022",
-    title: "Secondary School Education",
-    institution: "Sri Chaitanya School",
-    detail: "Completed Class X and began developing a lasting interest in technology, problem-solving, and structured learning.",
-    status: "CLASS X",
+    years: "CLASS X",
+    title: "Secondary School (Class X)",
+    institution: "Sri Chaitanya Techno School, Chennai",
+    grade: "Percentage: 75%",
+    detail: "Secondary school education laying foundational quantitative, science, and computer skills.",
+    status: "PASSED — 75%",
     Icon: School,
-    accent: "cyan",
-  },
+    location: "Chennai"
+  }
 ];
 
 export default function Resume() {
   const shouldReduceMotion = useReducedMotion();
+  const [showResumeModal, setShowResumeModal] = useState(false);
+
+  const handlePrintResume = () => {
+    window.print();
+  };
 
   return (
     <motion.section
       id="resume-section"
-      initial={shouldReduceMotion ? false : { opacity: 0, y: 28 }}
+      initial={shouldReduceMotion ? false : { opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-      className="px-6 sm:px-8 py-24 sm:py-32 max-w-6xl mx-auto relative z-10 border-b border-[#FFFFFF]/40"
+      transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+      className="px-6 sm:px-8 py-24 sm:py-32 max-w-6xl mx-auto relative z-10 border-b border-white/10"
     >
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between border-b border-[#FFFFFF]/40 pb-8 gap-4 mb-12 sm:mb-16">
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between border-b border-white/10 pb-8 gap-4 mb-12">
         <div className="space-y-2">
-          <p className="text-[10px] tracking-[0.25em] text-[#FFFFFF]/70 uppercase font-bold">06 // RESUME JOURNEY</p>
-          <h2 className="text-2xl sm:text-4xl font-black tracking-[-0.05em] uppercase text-[#FFFFFF]">Resume Timeline</h2>
+          <p className="text-[10px] tracking-[0.25em] text-amber-400 uppercase font-mono font-bold">
+            06 // RESUME JOURNEY
+          </p>
+          <h2 className="text-3xl sm:text-4xl font-black tracking-tight uppercase text-white font-sans">
+            CURRICULUM <span className="gold-gradient-text">VITAE</span>
+          </h2>
         </div>
-        <p className="text-[10px] text-[#FFFFFF]/70 tracking-wider font-mono">CAREER PATH / EDUCATION / EXPERIENCE</p>
+
+        <div className="flex flex-wrap items-center gap-3">
+          <button
+            onClick={() => setShowResumeModal(true)}
+            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-900 border border-white/15 text-gray-200 hover:text-white hover:border-amber-400/40 text-xs font-mono font-bold uppercase transition-all"
+          >
+            <FileText size={14} className="text-amber-400" />
+            <span>VIEW RESUME DOC</span>
+          </button>
+          
+          <a
+            href="/VR_Mounish_Reddy_Resume.pdf"
+            download="VR_Mounish_Reddy_Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 via-amber-500 to-yellow-500 text-black font-mono font-extrabold text-xs uppercase shadow-md shadow-amber-400/20 hover:brightness-110 transition-all"
+          >
+            <Download size={14} />
+            <span>DOWNLOAD RESUME PDF</span>
+          </a>
+        </div>
       </div>
 
+      {/* Objective & Quick Profile Box */}
       <div className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr] mb-14">
-        <div className="space-y-5">
-          <p className="text-sm leading-7 text-[#FFFFFF]/75 font-light">
-            My resume is built around a core belief: strong systems start with strong fundamentals. I am a third-year Computer Science Engineering undergraduate who values secure architecture, resilient data workflows, and clear product thinking.
-          </p>
+        {/* Objective Statement */}
+        <div className="space-y-6">
+          <div className="p-6 rounded-2xl glass-card border border-amber-400/30 space-y-3">
+            <div className="flex items-center gap-2 text-amber-400 text-xs font-mono font-bold uppercase tracking-wider">
+              <Sparkles size={14} />
+              <span>CAREER OBJECTIVE STATEMENT</span>
+            </div>
+            <p className="text-sm sm:text-base leading-relaxed text-gray-200 font-light italic">
+              &ldquo;I believe in hard work, honesty, and adoption to overcome my challenges and upskill my knowledge while contributing success to the company.&rdquo;
+            </p>
+            <p className="text-xs font-mono font-bold text-amber-400 pt-1">
+              — VR Mounish Reddy
+            </p>
+          </div>
+
           <div className="grid gap-3 sm:grid-cols-2">
             {[
-              { label: "CURRENT FOCUS", value: "Secure systems and web3-enabled applications" },
-              { label: "STRENGTH", value: "Database design, backend scaling, and product polish" },
-              { label: "APPROACH", value: "Learn quickly, deliver carefully, iterate deliberately" },
-              { label: "GOAL", value: "Build software that is trusted, efficient, and easy to evolve" },
+              { label: "DEGREE", value: "BE - Computer Science & Engineering" },
+              { label: "ACADEMIC STANDING", value: "CGPA: 7.63 / 10" },
+              { label: "INSTITUTION", value: "Dr.N.G.P. Institute Of Technology" },
+              { label: "LOCATION", value: "Coimbatore, Tamil Nadu" }
             ].map((item) => (
-              <div key={item.label} className="rounded-3xl border border-[#FFFFFF]/40 bg-[#000000]/70 p-5">
-                <p className="text-[9px] uppercase tracking-[0.24em] text-[#FFFFFF]/70 font-bold">{item.label}</p>
-                <p className="mt-3 text-sm leading-6 text-[#FFFFFF]/80">{item.value}</p>
+              <div key={item.label} className="rounded-xl glass-card border border-white/10 p-4 space-y-1">
+                <p className="text-[9px] uppercase tracking-[0.2em] text-amber-400 font-mono font-bold">
+                  {item.label}
+                </p>
+                <p className="text-xs text-gray-200 font-medium font-sans">{item.value}</p>
               </div>
             ))}
           </div>
         </div>
-        <div className="rounded-3xl border border-[#FFFFFF]/40 bg-[#000000]/70 p-6">
-          <p className="text-[10px] uppercase tracking-[0.24em] text-[#FFFFFF]/70 font-bold">RESUME HIGHLIGHTS</p>
-          <ul className="mt-5 space-y-4 text-sm leading-7 text-[#FFFFFF]/75">
-            <li>3rd-year CSE undergraduate with a strong focus on web and blockchain technologies.</li>
-            <li>Experienced in building reliable systems backed by relational databases and decentralized networks.</li>
-            <li>Comfortable bridging the gap between architecture, implementation, and polished UI/UX.</li>
-          </ul>
+
+        {/* Sidebar Summary: Languages & Core Skills */}
+        <div className="rounded-2xl glass-card border border-white/10 p-6 space-y-6">
+          <div className="space-y-3">
+            <div className="flex items-center gap-2 text-amber-400 text-xs font-mono font-bold uppercase tracking-wider">
+              <Globe size={14} />
+              <span>LANGUAGES SPOKEN</span>
+            </div>
+            <div className="flex flex-wrap gap-2 pt-1">
+              {["English", "Telugu", "Tamil"].map((lang) => (
+                <span
+                  key={lang}
+                  className="px-3 py-1 rounded-lg bg-zinc-900 border border-amber-400/30 text-xs font-mono font-bold text-white"
+                >
+                  {lang}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="border-t border-white/10 pt-4 space-y-3">
+            <div className="flex items-center gap-2 text-amber-400 text-xs font-mono font-bold uppercase tracking-wider">
+              <Award size={14} />
+              <span>FEATURED CERTIFICATES</span>
+            </div>
+            <ul className="space-y-2 text-xs text-gray-300 font-mono">
+              <li className="flex items-center justify-between p-2 rounded bg-zinc-950 border border-white/10">
+                <span>Explore Generative AI</span>
+                <span className="text-amber-400 font-bold text-[10px]">MICROSOFT</span>
+              </li>
+              <li className="flex items-center justify-between p-2 rounded bg-zinc-950 border border-white/10">
+                <span>Deep Learning Onramp</span>
+                <span className="text-amber-400 font-bold text-[10px]">MATHWORKS</span>
+              </li>
+            </ul>
+          </div>
         </div>
       </div>
 
-      <div className="relative max-w-5xl">
+      {/* Timeline Steps */}
+      <div className="relative max-w-5xl mx-auto pl-4 sm:pl-0">
         <motion.div
           aria-hidden="true"
           initial={shouldReduceMotion ? false : { scaleY: 0 }}
           whileInView={{ scaleY: 1 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute left-[19px] sm:left-[13.75rem] top-5 bottom-5 w-px origin-top bg-gradient-to-b from-[#073368] via-[#073368]/40 to-[#073368]"
+          className="absolute left-[19px] sm:left-[13.75rem] top-5 bottom-5 w-0.5 origin-top bg-gradient-to-b from-amber-400 via-amber-400/40 to-amber-400/10"
         />
 
-        <div className="space-y-10 sm:space-y-14">
-          {education.map((entry, index) => {
-            const colors = "border-[#FFFFFF] text-[#FFFFFF] from-[#073368]/10";
+        <div className="space-y-10">
+          {education.map((entry, index) => (
+            <motion.article
+              key={entry.title}
+              initial={shouldReduceMotion ? false : { opacity: 0, x: 20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              whileHover={shouldReduceMotion ? undefined : { x: 4 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.55, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
+              className="grid grid-cols-[40px_1fr] sm:grid-cols-[11rem_40px_1fr] gap-x-4 sm:gap-x-6 group"
+            >
+              {/* Year Label */}
+              <div className="hidden sm:block pt-2 text-right">
+                <p className="text-xs font-mono font-black tracking-wider text-amber-400">
+                  {entry.years}
+                </p>
+                <p className="mt-1 text-[10px] font-mono text-gray-400 uppercase">
+                  {entry.status}
+                </p>
+              </div>
 
-            return (
-              <motion.article
-                key={entry.years}
-                initial={shouldReduceMotion ? false : { opacity: 0, x: 22 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                whileHover={shouldReduceMotion ? undefined : { x: 5 }}
-                viewport={{ once: true, amount: 0.25 }}
-                transition={{ duration: 0.55, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                className="grid grid-cols-[40px_1fr] sm:grid-cols-[11rem_40px_1fr] gap-x-4 sm:gap-x-6 group"
-              >
-                <div className="hidden sm:block pt-2 text-right">
-                  <p className="text-[11px] font-black tracking-[0.12em] text-[#FFFFFF]/80">{entry.years}</p>
-                  <p className="mt-2 text-[9px] font-bold tracking-[0.14em] text-[#FFFFFF]/70">{entry.status}</p>
+              {/* Icon Marker Node */}
+              <div className="relative z-10 pt-1">
+                <div className="grid h-10 w-10 place-items-center rounded-xl bg-zinc-900 border border-amber-400/40 text-amber-400 shadow-md group-hover:scale-110 group-hover:border-amber-400 group-hover:bg-amber-400 group-hover:text-black transition-all">
+                  <entry.Icon size={18} />
+                </div>
+              </div>
+
+              {/* Content Card */}
+              <div className="glass-card rounded-2xl p-6 border border-white/10 group-hover:border-amber-400/40 transition-colors space-y-3">
+                <div className="sm:hidden flex items-center justify-between gap-4">
+                  <p className="text-xs font-mono font-bold text-amber-400">{entry.years}</p>
+                  <p className="text-[9px] font-mono text-gray-400">{entry.status}</p>
                 </div>
 
-                <div className="relative z-10 pt-1">
-                  <div className={`grid h-10 w-10 place-items-center rounded border bg-[#111827] ${colors} transition-all duration-500 group-hover:scale-110 group-hover:bg-[#111827]/90`}>
-                    <entry.Icon size={17} strokeWidth={1.5} />
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div>
+                    <h3 className="text-xl font-extrabold uppercase tracking-tight text-white">
+                      {entry.title}
+                    </h3>
+                    <p className="text-xs font-mono font-bold text-amber-400/90 mt-0.5 uppercase">
+                      {entry.institution}
+                    </p>
                   </div>
+                  <span className="px-3 py-1 rounded bg-amber-400/10 border border-amber-400/30 text-amber-400 font-mono text-xs font-bold shrink-0 self-start sm:self-center">
+                    {entry.grade}
+                  </span>
                 </div>
 
-                <div className={`border border-[#FFFFFF]/40 bg-gradient-to-br ${colors.split(" ")[2]} via-[#000000]/70 to-[#000000]/40 p-5 sm:p-7 transition-colors duration-500 group-hover:border-[#FFFFFF]/30`}>
-                  <div className="sm:hidden flex items-center justify-between gap-4 mb-5">
-                    <p className="text-[10px] font-black tracking-[0.12em] text-[#FFFFFF]/80">{entry.years}</p>
-                    <p className="text-[8px] font-bold tracking-[0.14em] text-[#FFFFFF]/70">{entry.status}</p>
-                  </div>
-                  <p className={`text-[9px] font-bold tracking-[0.2em] ${colors.split(" ")[1]}`}>{entry.status}</p>
-                  <h3 className="mt-3 text-lg sm:text-2xl font-black tracking-[-0.035em] text-[#FFFFFF]">{entry.title}</h3>
-                  <p className="mt-2 text-[11px] font-bold tracking-[0.1em] text-[#FFFFFF]/70 uppercase">{entry.institution}</p>
-                  <p className="mt-5 max-w-2xl font-sans text-sm leading-7 text-[#FFFFFF]/70 font-light">{entry.detail}</p>
-                </div>
-              </motion.article>
-            );
-          })}
+                <p className="text-xs sm:text-sm leading-relaxed text-gray-300 font-light">
+                  {entry.detail}
+                </p>
+              </div>
+            </motion.article>
+          ))}
         </div>
       </div>
+
+      {/* Interactive Resume View Modal */}
+      <AnimatePresence>
+        {showResumeModal && (
+          <div className="fixed inset-0 z-[99999] flex items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-md">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              className="relative w-full max-w-4xl glass-card rounded-2xl border border-amber-400/40 p-6 sm:p-10 shadow-2xl space-y-6 overflow-hidden max-h-[90vh] overflow-y-auto bg-zinc-950"
+            >
+              <button
+                onClick={() => setShowResumeModal(false)}
+                className="absolute top-5 right-5 p-2 rounded-full bg-zinc-900 border border-white/10 text-gray-400 hover:text-white transition-all"
+              >
+                <X size={18} />
+              </button>
+
+              {/* Resume Document Header */}
+              <div className="border-b border-white/10 pb-6 space-y-2">
+                <h2 className="text-3xl font-black text-white font-sans uppercase">
+                  VR MOUNISH REDDY
+                </h2>
+                <div className="flex flex-wrap gap-4 text-xs font-mono text-amber-400 pt-1">
+                  <span>📱 +91 8125469659</span>
+                  <span>✉️ vrmounishreddy18@gmail.com</span>
+                  <span>🔗 linkedin.com/in/vr-mounish-reddy-5a54bb376</span>
+                  <span>💻 github.com/Mounish1808</span>
+                </div>
+              </div>
+
+              {/* Resume Sections Grid */}
+              <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
+                {/* Left Column */}
+                <div className="md:col-span-4 space-y-6 font-mono border-r border-white/10 pr-0 md:pr-6">
+                  <div className="space-y-2">
+                    <h4 className="text-xs font-bold text-amber-400 uppercase tracking-widest">
+                      OBJECTIVE
+                    </h4>
+                    <p className="text-xs text-gray-300 leading-relaxed font-sans font-light">
+                      I believe in hard work, honesty, and adoption to overcome my challenges and upskill my knowledge while contributing success to the company.
+                    </p>
+                  </div>
+
+                  <div className="space-y-2 pt-2">
+                    <h4 className="text-xs font-bold text-amber-400 uppercase tracking-widest">
+                      SKILLS
+                    </h4>
+                    <ul className="text-xs text-gray-200 space-y-1">
+                      <li>• Java</li>
+                      <li>• AI Models</li>
+                      <li>• Python</li>
+                    </ul>
+                  </div>
+
+                  <div className="space-y-2 pt-2">
+                    <h4 className="text-xs font-bold text-amber-400 uppercase tracking-widest">
+                      CERTIFICATES
+                    </h4>
+                    <ul className="text-xs text-gray-200 space-y-1.5">
+                      <li>• Explore Generative AI — MICROSOFT</li>
+                      <li>• Deep Learning Onramp — MATHWORKS</li>
+                    </ul>
+                  </div>
+
+                  <div className="space-y-2 pt-2">
+                    <h4 className="text-xs font-bold text-amber-400 uppercase tracking-widest">
+                      LANGUAGES
+                    </h4>
+                    <p className="text-xs text-gray-200">English, Telugu, Tamil</p>
+                  </div>
+                </div>
+
+                {/* Right Column */}
+                <div className="md:col-span-8 space-y-6">
+                  <div className="space-y-3">
+                    <h4 className="text-xs font-mono font-bold text-amber-400 uppercase tracking-widest">
+                      EDUCATION
+                    </h4>
+                    <div className="space-y-4 text-xs font-sans">
+                      <div className="space-y-1">
+                        <p className="font-bold text-white text-sm">BE - Computer Science And Engineering</p>
+                        <p className="text-amber-400 font-mono">Dr.N.G.P. Institute Of Technology, Coimbatore</p>
+                        <p className="text-gray-300 font-mono font-bold">CGPA: 7.63/10</p>
+                      </div>
+
+                      <div className="space-y-1">
+                        <p className="font-bold text-white text-sm">Intermediate (Class XII), MPC</p>
+                        <p className="text-amber-400 font-mono">Sri Chaitanya Junior Kalasala, Hyderabad</p>
+                        <p className="text-gray-300 font-mono font-bold">Percentage: 83%</p>
+                      </div>
+
+                      <div className="space-y-1">
+                        <p className="font-bold text-white text-sm">Secondary School (Class X)</p>
+                        <p className="text-amber-400 font-mono">Sri Chaitanya Techno School, Chennai</p>
+                        <p className="text-gray-300 font-mono font-bold">Percentage: 75%</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-3 pt-4 border-t border-white/10">
+                    <h4 className="text-xs font-mono font-bold text-amber-400 uppercase tracking-widest">
+                      PROJECTS
+                    </h4>
+
+                    <div className="space-y-4 text-xs font-sans">
+                      <div className="space-y-1">
+                        <p className="font-bold text-white text-sm font-mono">
+                          1. Online Voting System using Blockchain Technology (2026)
+                        </p>
+                        <ul className="list-disc list-inside text-gray-300 space-y-1 leading-relaxed pl-1 font-light">
+                          <li>Developed a blockchain based online voting system to ensure transparency, security, and data integrity.</li>
+                          <li>Stored votes as immutable blocks, preventing tampering and duplicate voting.</li>
+                          <li>Implemented voter authentication and enabled secure, anonymous verification of results.</li>
+                          <li>Enhanced trust and reliability compared to traditional electronic voting systems.</li>
+                        </ul>
+                      </div>
+
+                      <div className="space-y-1 pt-2">
+                        <p className="font-bold text-white text-sm font-mono">
+                          2. Student Management System using Python (2025)
+                        </p>
+                        <ul className="list-disc list-inside text-gray-300 space-y-1 leading-relaxed pl-1 font-light">
+                          <li>Developed a Student Management System to efficiently manage student records, attendance, and academic details.</li>
+                          <li>Implemented features for data storage, retrieval, and updates with improved accuracy and reduced manual effort.</li>
+                          <li>Designed a user-friendly interface for administrators and faculty to streamline operations.</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Modal Footer */}
+              <div className="flex items-center justify-between border-t border-white/10 pt-4">
+                <a
+                  href="/VR_Mounish_Reddy_Resume.pdf"
+                  download="VR_Mounish_Reddy_Resume.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-5 py-2.5 rounded-xl bg-amber-400 text-black font-mono font-extrabold text-xs uppercase flex items-center gap-2"
+                >
+                  <Download size={14} />
+                  <span>DOWNLOAD ORIGINAL PDF</span>
+                </a>
+                <button
+                  onClick={() => setShowResumeModal(false)}
+                  className="px-5 py-2.5 rounded-xl bg-zinc-900 border border-white/10 text-gray-300 hover:text-white text-xs font-mono font-bold uppercase"
+                >
+                  CLOSE
+                </button>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
     </motion.section>
   );
 }

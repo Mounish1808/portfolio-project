@@ -1,151 +1,257 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, Mail, Send } from "lucide-react";
+import { motion, useReducedMotion, AnimatePresence } from "framer-motion";
+import { ArrowUpRight, CheckCircle2, Mail, Phone, Send, Sparkles } from "lucide-react";
 
 const channels = [
   {
-    name: "Gmail",
-    value: "vrmouishreddy18@gmail.com",
-    href: "mailto:vrmouishreddy18@gmail.com",
-    icon: <Mail size={23} strokeWidth={1.5} />,
-    accent: "group-hover:border-[#FFFFFF] group-hover:text-[#FFFFFF]",
+    name: "Phone",
+    value: "+91 8125469659",
+    href: "tel:+918125469659",
+    icon: <Phone size={20} strokeWidth={1.5} />,
+    color: "hover:border-emerald-400/60 hover:text-emerald-400 group-hover:bg-emerald-500/10"
+  },
+  {
+    name: "Email",
+    value: "vrmounishreddy18@gmail.com",
+    href: "mailto:vrmounishreddy18@gmail.com",
+    icon: <Mail size={20} strokeWidth={1.5} />,
+    color: "hover:border-amber-400/60 hover:text-amber-400 group-hover:bg-amber-500/10"
   },
   {
     name: "LinkedIn",
-    value: "Mounish Reddy",
-    href: "https://linkedin.com/in/mounish1808",
-    icon: <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>,
-    accent: "group-hover:border-[#FFFFFF] group-hover:text-[#FFFFFF]",
+    value: "vr-mounish-reddy-5a54bb376",
+    href: "https://www.linkedin.com/in/vr-mounish-reddy-5a54bb376",
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+        <rect width="4" height="12" x="2" y="9" />
+        <circle cx="4" cy="4" r="2" />
+      </svg>
+    ),
+    color: "hover:border-sky-400/60 hover:text-sky-400 group-hover:bg-sky-500/10"
   },
   {
     name: "GitHub",
     value: "Mounish1808",
     href: "https://github.com/Mounish1808",
-    icon: <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>,
-    accent: "group-hover:border-[#FFFFFF] group-hover:text-[#FFFFFF]",
-  },
-  {
-    name: "Instagram",
-    value: "@mounish_1808",
-    href: "https://instagram.com/mounish_1808",
-    icon: <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>,
-    accent: "group-hover:border-[#FFFFFF] group-hover:text-[#FFFFFF]",
-  },
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+        <path d="M9 18c-4.51 2-5-2-7-2" />
+      </svg>
+    ),
+    color: "hover:border-purple-400/60 hover:text-purple-400 group-hover:bg-purple-500/10"
+  }
 ];
 
 export default function Contact() {
   const shouldReduceMotion = useReducedMotion();
   const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [sentSuccess, setSentSuccess] = useState(false);
+  const [copiedChannel, setCopiedChannel] = useState<string | null>(null);
+
+  const handleCopyChannel = (name: string, value: string, href: string) => {
+    if (name === "Email" || name === "Phone") {
+      navigator.clipboard.writeText(value);
+      setCopiedChannel(name);
+      setTimeout(() => setCopiedChannel(null), 2500);
+    } else {
+      window.open(href, "_blank", "noopener,noreferrer");
+    }
+  };
 
   const submitMessage = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
-    const subject = `Portfolio enquiry from ${form.name || "a visitor"}`;
+    const subject = `Portfolio Enquiry from ${form.name || "a visitor"}`;
     const body = `Name: ${form.name}\nEmail: ${form.email}\n\nMessage:\n${form.message}`;
-    window.location.href = `mailto:vrmouishreddy18@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:vrmounishreddy18@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    
+    setSentSuccess(true);
+    setTimeout(() => setSentSuccess(false), 5000);
   };
 
   return (
     <motion.section
       id="contact-section"
-      initial={shouldReduceMotion ? false : { opacity: 0, y: 28 }}
+      initial={shouldReduceMotion ? false : { opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-      className="px-6 sm:px-8 py-24 sm:py-32 max-w-6xl mx-auto relative z-10"
+      transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+      className="px-6 sm:px-8 py-20 sm:py-32 max-w-6xl mx-auto relative z-10"
     >
-      <div className="border-y border-[#FFFFFF]/40 py-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      {/* Section Header */}
+      <div className="border-y border-white/10 py-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
         <div>
-          <p className="text-[10px] font-bold tracking-[0.25em] text-[#FFFFFF]/70">07 // OPEN CHANNEL</p>
-          <h2 className="mt-2 text-3xl sm:text-4xl font-black tracking-[-0.045em] uppercase text-[#FFFFFF]">Let&apos;s work together.</h2>
+          <p className="text-[10px] font-mono font-bold tracking-[0.25em] text-amber-400">
+            07 // OPEN CHANNEL
+          </p>
+          <h2 className="mt-2 text-3xl sm:text-5xl font-black tracking-tight uppercase text-white font-sans">
+            GET IN <span className="gold-gradient-text">TOUCH</span>
+          </h2>
         </div>
-        <p className="max-w-xs font-sans text-xs leading-5 text-[#FFFFFF]/70">A message, a connection, or the start of a thoughtful build.</p>
+        <p className="max-w-xs font-sans text-xs text-gray-400 font-light leading-relaxed">
+          Open to engineering projects, software internships, full-stack collaborations, and technical discussions.
+        </p>
       </div>
 
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-8 py-12 sm:py-16 border-b border-[#FFFFFF]/40">
-        {channels.map((channel, index) => (
-          <motion.a
-            key={channel.name}
-            href={channel.href}
-            target={channel.href.startsWith("http") ? "_blank" : undefined}
-            rel={channel.href.startsWith("http") ? "noopener noreferrer" : undefined}
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            whileHover={shouldReduceMotion ? undefined : { y: -6 }}
-            whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4, delay: index * 0.07, ease: [0.22, 1, 0.36, 1] }}
-            className="group text-center min-w-0"
-          >
-            <div className={`relative mx-auto grid h-16 w-16 sm:h-20 sm:w-20 place-items-center rounded-full border border-[#FFFFFF]/40 bg-[#000000]/70 text-[#FFFFFF]/80 transition-all duration-500 ${channel.accent}`}>
-              <div className="absolute inset-1 rounded-full border border-[#FFFFFF]/25 transition-transform duration-500 group-hover:scale-110" />
-              <span className="relative transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6">{channel.icon}</span>
-            </div>
-            <p className="mt-4 text-[9px] font-bold tracking-[0.2em] text-[#FFFFFF]/70 uppercase group-hover:text-[#FFFFFF] transition-colors">{channel.name}</p>
-            <p className="mt-2 truncate text-[10px] text-[#FFFFFF]/70 group-hover:text-[#FFFFFF]/90 transition-colors">{channel.value}</p>
-            <span className="mt-2 inline-flex items-center gap-1 text-[9px] tracking-[0.14em] text-[#FFFFFF]/60 group-hover:text-[#FFFFFF]/80 transition-colors">
-              OPEN <ArrowUpRight size={10} />
+      {/* TOP PART: Interactive Direct Inquiry Message Form */}
+      <div className="grid lg:grid-cols-12 gap-10 items-start mb-16">
+        <div className="lg:col-span-5 space-y-6">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/20 text-[10px] font-mono font-bold text-amber-400 uppercase tracking-widest">
+            <Sparkles size={12} className="animate-pulse" /> DIRECT MESSAGE TERMINAL
+          </div>
+          
+          <h3 className="text-2xl sm:text-4xl leading-tight font-black uppercase text-white font-sans">
+            SEND A DIRECT INQUIRY
+          </h3>
+          
+          <p className="font-sans text-sm text-gray-300 font-light leading-relaxed">
+            Fill out the details below to dispatch a message directly. Your email client will be prepared with the payload for instant delivery.
+          </p>
+
+          <div className="p-4 rounded-2xl glass-card border border-white/10 flex items-center gap-3">
+            <span className="h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="text-xs font-mono text-gray-300 font-bold">
+              STATUS // INBOX MONITORING ACTIVE
             </span>
-          </motion.a>
-        ))}
-      </div>
-
-      <div className="grid lg:grid-cols-[0.8fr_1.2fr] gap-10 lg:gap-20 pt-16 sm:pt-20">
-        <div className="lg:pt-4">
-          <p className="text-[10px] font-bold tracking-[0.24em] text-[#FFFFFF]/70">MESSAGE TERMINAL</p>
-          <h3 className="mt-4 text-2xl sm:text-3xl leading-tight font-black tracking-[-0.04em] text-[#FFFFFF]">Have an idea worth building?</h3>
-          <p className="mt-5 max-w-sm font-sans text-sm leading-7 text-[#FFFFFF]/75 font-light">Share a little context and the message will be prepared in your email app. I&apos;ll get back to you through the channel you choose.</p>
-          <div className="mt-8 flex items-center gap-2 text-[9px] font-bold tracking-[0.16em] text-[#FFFFFF]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#111827] animate-pulse" />
-            INBOX CHANNEL ACTIVE
           </div>
         </div>
 
-        <form onSubmit={submitMessage} className="border-t border-[#FFFFFF]/35">
-          <label className="block border-b border-[#FFFFFF]/35 pt-6 pb-5 group">
-            <span className="block text-[10px] font-bold tracking-[0.18em] text-[#FFFFFF]/70 group-focus-within:text-[#FFFFFF] transition-colors">YOUR IDENTITY</span>
-            <input
-              required
-              value={form.name}
-              onChange={(event) => setForm({ ...form, name: event.target.value })}
-              placeholder="Your name"
-              className="mt-3 w-full bg-transparent text-lg sm:text-xl font-medium text-[#FFFFFF] placeholder:text-[#FFFFFF]/40 outline-none"
-            />
-          </label>
-          <label className="block border-b border-[#FFFFFF]/35 py-5 group">
-            <span className="block text-[10px] font-bold tracking-[0.18em] text-[#FFFFFF]/70 group-focus-within:text-[#FFFFFF] transition-colors">YOUR TELECOMMUNICATION</span>
-            <input
-              required
-              type="email"
-              value={form.email}
-              onChange={(event) => setForm({ ...form, email: event.target.value })}
-              placeholder="you@example.com"
-              className="mt-3 w-full bg-transparent text-lg sm:text-xl font-medium text-[#FFFFFF] placeholder:text-[#FFFFFF]/40 outline-none"
-            />
-          </label>
-          <label className="block border-b border-[#FFFFFF]/35 py-5 group">
-            <span className="block text-[10px] font-bold tracking-[0.18em] text-[#FFFFFF]/70 group-focus-within:text-[#FFFFFF] transition-colors">YOUR COGNITIONS</span>
-            <textarea
-              required
-              rows={4}
-              value={form.message}
-              onChange={(event) => setForm({ ...form, message: event.target.value })}
-              placeholder="Tell me about your vision..."
-              className="mt-3 w-full resize-none bg-transparent text-lg sm:text-xl font-medium text-[#FFFFFF] placeholder:text-[#FFFFFF]/40 outline-none"
-            />
-          </label>
-          <motion.button
-            type="submit"
-            whileHover={shouldReduceMotion ? undefined : { y: -3, scale: 1.02 }}
-            whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
-            className="group mt-10 inline-flex items-center gap-4 rounded-full bg-[#111827] px-7 py-4 text-[11px] font-black tracking-[0.14em] text-[#000000] transition-colors hover:bg-[#111827]/90"
-          >
-            DISPATCH MESSAGE
-            <Send size={18} className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" strokeWidth={1.75} />
-          </motion.button>
-        </form>
+        {/* Message Form Box */}
+        <div className="lg:col-span-7">
+          <form onSubmit={submitMessage} className="glass-card rounded-2xl p-6 sm:p-8 border border-white/15 shadow-2xl space-y-5">
+            <div className="space-y-2">
+              <label className="block text-[11px] font-mono font-bold uppercase tracking-wider text-amber-400">
+                YOUR NAME
+              </label>
+              <input
+                required
+                value={form.name}
+                onChange={(e) => setForm({ ...form, name: e.target.value })}
+                placeholder="e.g. Recruiter / Collaborator"
+                className="w-full p-3.5 rounded-xl bg-zinc-950/90 border border-white/10 text-white placeholder-gray-500 font-mono text-sm focus:border-amber-400 focus:outline-none transition-colors"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <label className="block text-[11px] font-mono font-bold uppercase tracking-wider text-amber-400">
+                YOUR EMAIL
+              </label>
+              <input
+                required
+                type="email"
+                value={form.email}
+                onChange={(e) => setForm({ ...form, email: e.target.value })}
+                placeholder="you@domain.com"
+                className="w-full p-3.5 rounded-xl bg-zinc-950/90 border border-white/10 text-white placeholder-gray-500 font-mono text-sm focus:border-amber-400 focus:outline-none transition-colors"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <label className="block text-[11px] font-mono font-bold uppercase tracking-wider text-amber-400">
+                YOUR MESSAGE
+              </label>
+              <textarea
+                required
+                rows={4}
+                value={form.message}
+                onChange={(e) => setForm({ ...form, message: e.target.value })}
+                placeholder="Write your message here..."
+                className="w-full p-3.5 rounded-xl bg-zinc-950/90 border border-white/10 text-white placeholder-gray-500 font-mono text-sm focus:border-amber-400 focus:outline-none transition-colors resize-none"
+              />
+            </div>
+
+            <div className="pt-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <motion.button
+                type="submit"
+                whileHover={shouldReduceMotion ? undefined : { scale: 1.02, y: -1 }}
+                whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
+                className="group flex items-center gap-3 px-7 py-3.5 rounded-xl bg-gradient-to-r from-amber-400 via-amber-500 to-yellow-500 text-black font-mono font-extrabold text-xs uppercase tracking-wider shadow-lg shadow-amber-400/20 transition-all"
+              >
+                <span>SEND MESSAGE</span>
+                <Send size={15} className="group-hover:translate-x-1 transition-transform" />
+              </motion.button>
+
+              <AnimatePresence>
+                {sentSuccess && (
+                  <motion.div
+                    initial={{ opacity: 0, x: 10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: 10 }}
+                    className="flex items-center gap-1.5 text-xs font-mono text-emerald-400 font-bold"
+                  >
+                    <CheckCircle2 size={16} />
+                    <span>PREPARED IN MAIL CLIENT</span>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      {/* BOTTOM PART: Clean & Aesthetic Social Links Cards */}
+      <div className="pt-10 border-t border-white/10 space-y-6">
+        <div className="flex items-center justify-between">
+          <p className="text-[10px] font-mono font-bold uppercase tracking-widest text-gray-400">
+            OR CONNECT VIA DIRECT CHANNELS
+          </p>
+          <span className="text-[10px] font-mono text-amber-400/80 uppercase">
+            CLICK TO COPY / CONNECT
+          </span>
+        </div>
+
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          {channels.map((channel, index) => (
+            <motion.div
+              key={channel.name}
+              onClick={() => handleCopyChannel(channel.name, channel.value, channel.href)}
+              role="button"
+              tabIndex={0}
+              aria-label={`Connect via ${channel.name}: ${channel.value}`}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              whileHover={shouldReduceMotion ? undefined : { y: -5 }}
+              whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: index * 0.07, ease: [0.22, 1, 0.36, 1] }}
+              className="group cursor-pointer p-5 rounded-2xl glass-card glass-card-hover border border-white/10 hover:border-amber-400/40 transition-all flex flex-col items-center text-center space-y-3 relative overflow-hidden"
+            >
+              <AnimatePresence>
+                {copiedChannel === channel.name && (
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.85 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.85 }}
+                    className="absolute inset-0 bg-zinc-950/95 backdrop-blur-md flex flex-col items-center justify-center p-2 text-center z-20"
+                  >
+                    <CheckCircle2 size={22} className="text-emerald-400 mb-1 animate-bounce" />
+                    <span className="text-[11px] font-mono font-bold text-white uppercase">COPIED TO CLIPBOARD!</span>
+                    <span className="text-[9px] font-mono text-amber-400 truncate max-w-[150px] mt-0.5">{channel.value}</span>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+
+              <div className={`p-3.5 rounded-full bg-zinc-900 border border-white/10 text-gray-300 transition-all ${channel.color}`}>
+                {channel.icon}
+              </div>
+              <div>
+                <p className="text-xs font-mono font-bold text-white uppercase group-hover:text-amber-400 transition-colors">
+                  {channel.name}
+                </p>
+                <p className="text-[11px] font-mono text-gray-400 truncate max-w-[140px] mt-0.5">
+                  {channel.value}
+                </p>
+              </div>
+              <span className="inline-flex items-center gap-1 text-[10px] font-mono text-amber-400 font-bold tracking-wider">
+                {channel.name === "Email" || channel.name === "Phone" ? "COPY DETAILS" : "OPEN LINK"} <ArrowUpRight size={12} />
+              </span>
+            </motion.div>
+          ))}
+        </div>
       </div>
     </motion.section>
   );
